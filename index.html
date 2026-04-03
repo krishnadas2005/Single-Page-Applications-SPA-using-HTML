@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Greenfield Football Turf</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --primary: #187b2e;
+      --accent: #eaea2a;
+      --dark: #14351a;
+      --light: #f4f8f4;
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      min-height: 100vh;
+    }
+    nav {
+      background: var(--primary);
+      box-shadow: 0 1px 10px #0001;
+    }
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0.5em 1em;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    nav ul li {
+      margin: 0 1em;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      padding: 0.4em 1em;
+      border-radius: 5px;
+      transition: background 0.2s;
+    }
+    nav ul li a.active, nav ul li a:hover {
+      background: var(--accent);
+      color: var(--primary);
+    }
+    #content {
+      max-width: 800px;
+      margin: 2em auto;
+      padding: 2em;
+      background: #fff;
+      box-shadow: 0 2px 16px #0001;
+      border-radius: 8px;
+    }
+    h1 {
+      color: var(--primary);
+      margin-top: 0;
+    }
+    strong {
+      color: var(--primary);
+    }
+    ul {
+      padding-left: 1em;
+    }
+    footer {
+      text-align: center;
+      padding: 1em 0;
+      background: var(--primary);
+      color: #fff;
+      margin-top: 3em;
+    }
+    @media (max-width: 600px) {
+      #content {
+        padding: 1em;
+        margin: 1em;
+      }
+      nav ul {
+        flex-direction: column;
+      }
+      nav ul li {
+        margin: 0.4em 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <ul id="menu">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div id="content"></div>
+  <footer>
+    <p>&copy; 2025 Greenfield Football Turf &ndash; Kochi</p>
+  </footer>
+  <script>
+    const pages = {
+      home: `
+        <h1>Welcome to Greenfield Football Turf!</h1>
+        <p>
+          Experience top-quality play on our FIFA-approved synthetic grass.<br>
+          Open for casual games, leagues, tournaments, and parties—right in the heart of Kochi.
+        </p>
+        <p>
+          <strong>Highlights:</strong><br>
+          &bull; Professional artificial turf<br>
+          &bull; Floodlights for night matches<br>
+          &bull; Locker rooms &amp; snack bar<br>
+          &bull; Online booking available
+        </p>
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80" alt="Football turf" style="width:100%;max-width:500px;margin:2em auto;display:block;border-radius:8px;box-shadow:0 2px 8px #0002;">
+      `,
+      about: `
+        <h1>About Greenfield Football Turf</h1>
+        <p>
+          Our arena offers a professional football experience for players of all ages.<br>
+          Maintained to the highest standards, the turf is perfect for competitive matches, training, or friendly play.
+        </p>
+        <p>
+          <strong>Facilities:</strong><br>
+          &bull; Standard 5-a-side &amp; 7-a-side pitches<br>
+          &bull; Floodlit for evening games<br>
+          &bull; Parking, locker rooms, showers<br>
+          &bull; Refreshment counter with snacks & drinks
+        </p>
+        <p>
+          <em>Open 6 AM – Midnight, every day</em>
+        </p>
+      `,
+      contact: `
+        <h1>Contact &amp; Booking</h1>
+        <p>
+          Ready to book a slot, host an event, or have questions?<br>
+          Get in touch:
+        </p>
+        <ul>
+          <li>Email: <a href="mailto:play@greenfieldturf.com">play@greenfieldturf.com</a></li>
+          <li>Phone: <a href="tel:+919123456789">+91 91234 56789</a></li>
+          <li>Address: Main Road, Near City Park, Kochi</li>
+          <li>Follow us:
+            <a href="#">Instagram</a> |
+            <a href="#">Facebook</a>
+          </li>
+        </ul>
+        <p>
+          <a href="#" style="background:var(--accent);color:var(--primary);font-weight:500;padding:0.5em 1em;border-radius:5px;text-decoration:none;">Book Online Now</a>
+        </p>
+        <p>
+          We also host tournaments, birthday parties, and corporate events. Reach out for more details and join Kochi's football community!
+        </p>
+      `
+    };
+
+    function navigate() {
+      const hash = location.hash.replace('#', '') || 'home';
+      document.getElementById('content').innerHTML = pages[hash] || '<h1>404</h1><p>Page not found.</p>';
+      document.querySelectorAll('nav ul li a').forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + hash);
+      });
+    }
+
+    window.addEventListener('hashchange', navigate);
+    window.addEventListener('DOMContentLoaded', navigate);
+  </script>
+</body>
+</html>
